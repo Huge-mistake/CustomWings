@@ -97,7 +97,7 @@ public class ParticleSelectItem extends MenuItem {
             case EGG_CRACK -> Material.EGG;
             case GUST, SMALL_GUST, GUST_EMITTER_LARGE, GUST_EMITTER_SMALL -> Material.TNT;
             case TRIAL_SPAWNER_DETECTION, TRIAL_SPAWNER_DETECTION_OMINOUS -> Material.SPAWNER;
-            case VAULT_CONNECTION -> Material.CHAIN;
+            case VAULT_CONNECTION -> Material.IRON_CHAIN;
             case INFESTED -> Material.SILVERFISH_SPAWN_EGG;
             case FIREFLY -> Material.TORCHFLOWER;
             case TRAIL -> Material.LEAD;

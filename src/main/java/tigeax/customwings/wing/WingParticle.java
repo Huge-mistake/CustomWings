@@ -135,8 +135,10 @@ public class WingParticle {
         extra = speed;
 
         if (particle.getDataType().equals(Trail.class)) {
-            this.data = new Trail(loc.add(x, y, z), this.color, (int) speed);
-        }
+			this.data = new Trail(loc.clone().add(x, y, z), this.color, (int) speed);
+        } else if (particle.getDataType().equals(Particle.Spell.class)) {
+			this.data = new Particle.Spell(this.color, 1.0F);
+		}
 
         if (particle == Particle.NOTE) {
 			x = noteColor / 24D;
@@ -150,7 +152,7 @@ public class WingParticle {
         builder.count(0); // Count needs to be 0 otherwise offset is the spawn offset (instead of movement direction)
 
         builder.offset(x, y, z);
-        builder.extra(extra);
+        builder.speed(extra);
         builder.data(this.data);
         
         builder.receivers(spawnForPlayers);
