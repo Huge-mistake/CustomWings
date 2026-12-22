@@ -43,6 +43,7 @@ public class PlayerJoinEventListener implements Listener {
             return;
 
         if (!cwPlayer.hasPermissionForWing(wing)) {
+            plugin.getDatabase().savePlayerEquippedWing(player, null);
             cwPlayer.sendMessage(plugin.getMessages().noPermissionToEquipWingError(wing));
             return;
         }
