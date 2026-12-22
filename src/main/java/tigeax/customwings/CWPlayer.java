@@ -218,4 +218,12 @@ public class CWPlayer {
 
 	}
 
+	public void loadHideOtherPlayerWings(boolean hideOtherPlayerWings) {
+		this.hideOtherPlayerWings = hideOtherPlayerWings;
+	}
+
+	public void loadShowWing(boolean show) {
+		this.showWing = show;
+	}
+
 }
