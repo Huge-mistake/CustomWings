@@ -13,6 +13,9 @@ commandAliases:
   - "cw"
   - "w"
 
+# SQLite database file path. Leave empty to use the plugin folder.
+databasePath: ""
+
 # The distance (in blocks) players have to be within to see each others wings.
 wingViewDistance: 30
 

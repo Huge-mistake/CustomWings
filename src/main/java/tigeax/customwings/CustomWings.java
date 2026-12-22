@@ -1,12 +1,12 @@
 package tigeax.customwings;
 
 import java.io.File;
+import java.sql.SQLException;
 import java.util.*;
 
 import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.plugin.RegisteredServiceProvider;
@@ -19,7 +19,7 @@ import tigeax.customwings.configuration.Config;
 import tigeax.customwings.configuration.Messages;
 import tigeax.customwings.configuration.WingConfig;
 import tigeax.customwings.database.Database;
-import tigeax.customwings.database.YamlDatabase;
+import tigeax.customwings.database.SQLiteDatabase;
 import tigeax.customwings.eventlisteners.AsyncPlayerChatEventListener;
 import tigeax.customwings.eventlisteners.InventoryClickEventListener;
 import tigeax.customwings.eventlisteners.InventoryCloseEventListener;
@@ -29,7 +29,6 @@ import tigeax.customwings.eventlisteners.PlayerJoinEventListener;
 import tigeax.customwings.eventlisteners.PlayerMoveListener;
 import tigeax.customwings.eventlisteners.PlayerQuitEventListener;
 import tigeax.customwings.menus.MenuManager;
-import tigeax.customwings.util.YamlFile;
 import tigeax.customwings.util.commands.Command;
 import tigeax.customwings.util.menu.ItemMenu;
 import tigeax.customwings.util.menu.MenuHolder;
@@ -77,7 +76,20 @@ public class CustomWings extends JavaPlugin {
 
 
 		// Setup database
-		database = new YamlDatabase(this);
+		String databasePath = getConfig().getString("databasePath", "");
+
+		File databaseFile = databasePath.isEmpty()
+				? new File(getDataFolder(), "database.db")
+				: new File(databasePath);
+
+		try {
+			database = new SQLiteDatabase(this, databaseFile);
+		} catch (SQLException e) {
+			getLogger().severe("Failed to initialize SQLite database");
+			e.printStackTrace();
+			getServer().getPluginManager().disablePlugin(this);
+			return;
+		}
 
 		cwPlayerList = new HashMap<>();
 		wings = new HashMap<>();
@@ -130,8 +142,8 @@ public class CustomWings extends JavaPlugin {
 				}
 			}
 
-			cwPlayer.setHideOtherPlayerWings(hideOtherPlayerWings);
-            cwPlayer.setShowWing(showWing);
+			cwPlayer.loadHideOtherPlayerWings(hideOtherPlayerWings);
+			cwPlayer.loadShowWing(showWing);
 		}
 
 		Bukkit.getConsoleSender().sendMessage(ChatColor.AQUA + "{CustomWings} CustomWings has been enabled");
@@ -145,8 +157,10 @@ public class CustomWings extends JavaPlugin {
 			Inventory inv = player.getOpenInventory().getTopInventory();
 			if (inv.getHolder() instanceof MenuHolder) player.closeInventory();
 		}
-		// Force save yaml database
-		if (database instanceof YamlDatabase) ((YamlDatabase) database).save();
+		// Close database connection
+		if (database != null) {
+			database.close();
+		}
 
 		Bukkit.getConsoleSender().sendMessage(ChatColor.AQUA + "{CustomWings} CustomWings has been disabled");
 	}
@@ -200,7 +214,6 @@ public class CustomWings extends JavaPlugin {
 
 		config.update();
 		messages.update();
-		if (database instanceof YamlConfiguration) ((YamlFile) database).update();
 		setupWings();
 
 		for (Wing wing : getWings().values()) {

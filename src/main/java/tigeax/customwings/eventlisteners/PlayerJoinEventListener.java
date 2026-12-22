@@ -32,8 +32,6 @@ public class PlayerJoinEventListener implements Listener {
         boolean hideOtherPlayerWings = plugin.getDatabase().getPlayerHideOtherPlayerWings(player);
         boolean showWing = plugin.getDatabase().getPlayerShowWing(player);
 
-        //cwPlayer.setHideOtherPlayerWings(hideOtherPlayerWings);
-        //cwPlayer.setShowWing(showWing);
         cwPlayer.loadHideOtherPlayerWings(hideOtherPlayerWings);
         cwPlayer.loadShowWing(showWing);
         

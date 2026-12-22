@@ -7,9 +7,10 @@ public interface Database {
 
     void savePlayerEquippedWing(Player player, Wing wing);
     String getPlayerEquippedWingID(Player player);
-    void savePlayerHideOtherPlayerWings(Player player, Boolean hideOtherPlayerWings);
+    void savePlayerHideOtherPlayerWings(Player player, boolean hideOtherPlayerWings);
     boolean getPlayerHideOtherPlayerWings(Player player);
-    void savePlayerShowWing(Player player, Boolean show);
+    void savePlayerShowWing(Player player, boolean show);
     boolean getPlayerShowWing(Player player);
+    void close();
 
 }
